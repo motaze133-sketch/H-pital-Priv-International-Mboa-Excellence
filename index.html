@@ -1,0 +1,902 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Hôpital Privé International Mboa Excellence - Yaoundé & Douala. Clinique de référence certifiée JCI et HAS. Pôles d'excellence en Cardiologie, Neurologie, Oncologie et Pédiatrie.">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta http-equiv="X-Frame-Options" content="DENY">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline' data: https://fonts.googleapis.com; img-src 'self' data: https://images.unsplash.com;">
+    <title>Hôpital Privé International Mboa Excellence | JCI & HAS Certified</title>
+    
+    <style>
+        /* --- DESIGN SYSTEM & CSS VARIABLES --- */
+        :root {
+            --primary: #1a5276;       /* Bleu Marine Institutionnel */
+            --primary-dark: #11374f;
+            --secondary: #2980b9;     /* Bleu Médical */
+            --accent: #c0392b;        /* Rouge Alerte / Urgences */
+            --accent-hover: #962d22;
+            --neutral-dark: #2c3e50;  /* Gris Acier pour textes */
+            --neutral-light: #f8f9f9; /* Blanc Médical / Arrière-plan */
+            --white: #ffffff;
+            --success: #27ae60;
+            --font-main: 'Helvetica Neue', Arial, sans-serif;
+            --transition-smooth: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        /* --- RESET & ACCESSIBILITÉ --- */
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-family: var(--font-main);
+            color: var(--neutral-dark);
+            background-color: var(--neutral-light);
+            line-height: 1.6;
+        }
+
+        body {
+            overflow-x: hidden;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* --- UTILS: ANIMATIONS SCROLL-TRIGGER NATIVES --- */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: var(--transition-smooth);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* --- EN-TÊTE / NAVIGATION --- */
+        .header {
+            background: var(--white);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            height: 80px;
+            display: flex;
+            align-items: center;
+            border-radius: 60px;
+            margin-top: 4px;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+        }
+        #img-logo {
+            height: 40px;
+            width: 40px;
+        }
+        .logo-block .brand-name {
+            font-size: 1.3rem;
+            font-weight: 800;
+            color: var(--primary);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .logo-block .brand-sub {
+            font-size: 0.75rem;
+            color: var(--secondary);
+            font-weight: 600;
+            letter-spacing: 2px;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+            align-items: center;
+        }
+
+        .nav-link {
+            text-decoration: none;
+            color: var(--neutral-dark);
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: var(--transition-smooth);
+            position: relative;
+            padding: 5px 0;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--secondary);
+            transition: var(--transition-smooth);
+        }
+
+        .nav-link:hover::after, .nav-link.active-link::after {
+            width: 100%;
+        }
+
+        .nav-link:hover {
+            color: var(--secondary);
+        }
+
+        /* Bouton d'urgence collant / principal */
+        .btn-emergency {
+            background-color: var(--accent);
+            color: var(--white);
+            padding: 10px 20px;
+            border-radius: 4px;
+            font-weight: 700;
+            text-decoration: none;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+            box-shadow: 0 4px 6px rgba(192, 57, 43, 0.2);
+            transition: var(--transition-smooth);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-emergency:hover {
+            background-color: var(--accent-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(192, 57, 43, 0.3);
+            border-radius: 20px;
+        }
+
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 5px;
+        }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            margin-top: 80px;
+            min-height: calc(100vh - 80px);
+            position: relative;
+            background: linear-gradient(rgba(26, 82, 118, 0.85), rgba(17, 55, 79, 0.95)), 
+                        url('https://images.unsplash.com/photo-1587351021759-3e566b6af7cc?q=80&w=1920') center/cover no-repeat;
+            display: flex;
+            align-items: center;
+            color: var(--white);
+            padding: 60px 0;
+        }
+
+        .hero-content {
+            max-width: 700px;
+        }
+
+        .hero-badge {
+            background: rgba(255, 255, 255, 0.15);
+            border-left: 4px solid var(--secondary);
+            padding: 6px 15px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            display: inline-block;
+            margin-bottom: 25px;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            line-height: 1.2;
+            font-weight: 800;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+        }
+
+        .hero p {
+            font-size: 1.15rem;
+            margin-bottom: 35px;
+            opacity: 0.9;
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .btn-secondary {
+            border: 2px solid var(--white);
+            color: var(--white);
+            background: transparent;
+            padding: 12px 25px;
+            border-radius: 20px;
+            font-weight: 700;
+            text-decoration: none;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+            transition: var(--transition-smooth);
+        }
+
+        .btn-secondary:hover {
+            background: var(--white);
+            color: var(--primary);
+        }
+
+        /* --- SECTIONS GÉNÉRIQUES --- */
+        .section {
+            padding: 100px 0;
+        }
+
+        .section-light {
+            background-color: var(--white);
+        }
+
+        .section-header {
+            text-align: center;
+            max-width: 600px;
+            margin: 0 auto 60px auto;
+        }
+
+        .section-title {
+            font-size: 2.2rem;
+            color: var(--primary);
+            text-transform: uppercase;
+            font-weight: 800;
+            margin-bottom: 15px;
+            position: relative;
+            padding-bottom: 15px;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 3px;
+            background-color: var(--secondary);
+        }
+
+        /* --- LES DEUX COMPLEXES (CAMPUS) --- */
+        .campus-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 100fr);
+            gap: 40px;
+        }
+
+        .campus-card {
+            background: var(--neutral-light);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+            border: 1px solid rgba(0,0,0,0.05);
+            transition: var(--transition-smooth);
+        }
+
+        .campus-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(26, 82, 118, 0.08);
+        }
+
+        .campus-img-placeholder {
+            height: 240px;
+            background-color: #bdc3c7;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-weight: bold;
+            position: relative;
+        }
+
+        .campus-badge {
+            position: absolute;
+            bottom: 15px;
+            left: 15px;
+            background: var(--primary);
+            color: var(--white);
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 3px;
+            text-transform: uppercase;
+        }
+
+        .campus-body {
+            padding: 30px;
+        }
+
+        .campus-body h3 {
+            font-size: 1.4rem;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+
+        .campus-meta {
+            list-style: none;
+            margin-top: 15px;
+            font-size: 0.9rem;
+        }
+
+        .campus-meta li {
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* --- PÔLES D'EXCELLENCE --- */
+        .poles-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .pole-card {
+            background: var(--white);
+            border: 1px solid #eaeded;
+            border-radius: 6px;
+            padding: 40px 30px;
+            text-align: center;
+            transition: var(--transition-smooth);
+            cursor: pointer;
+        }
+
+        .pole-card:hover {
+            border-color: var(--secondary);
+            box-shadow: 0 10px 25px rgba(41, 128, 185, 0.08);
+            transform: translateY(-5px);
+        }
+
+        .pole-icon {
+            width: 70px;
+            height: 70px;
+            background: #eaf2f8;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 25px auto;
+            color: var(--primary);
+            transition: var(--transition-smooth);
+        }
+
+        .pole-card:hover .pole-icon {
+            background: var(--primary);
+            color: var(--white);
+        }
+
+        .pole-card h3 {
+            font-size: 1.25rem;
+            color: var(--primary);
+            margin-bottom: 15px;
+            text-transform: uppercase;
+        }
+
+        .pole-card p {
+            font-size: 0.9rem;
+            color: #7f8c8d;
+        }
+
+        /* --- SECTION CERTIFICATIONS --- */
+        .certif-container {
+            display: flex;
+            align-items: center;
+            gap: 60px;
+        }
+
+        .certif-text {
+            flex: 1;
+        }
+
+        .certif-graphics {
+            flex: 1;
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+        }
+
+        .badge-ui {
+            background: var(--white);
+            border: 2px solid var(--primary);
+            padding: 30px;
+            border-radius: 8px;
+            text-align: center;
+            width: 180px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.02);
+        }
+
+        .badge-ui-gold {
+            border-color: #f1c40f;
+        }
+
+        .badge-ui-title {
+            font-weight: 800;
+            font-size: 1.8rem;
+            color: var(--primary);
+            display: block;
+        }
+
+        .badge-ui-sub {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            font-weight: 700;
+            color: #7f8c8d;
+            margin-top: 5px;
+            display: block;
+        }
+
+        /* --- SECTIONS INTERACTIVES & CONTACT --- */
+        .contact-layout {
+            display: grid;
+            grid-template-columns: 45fr 55fr;
+            gap: 50px;
+        }
+
+        .contact-form-wrapper {
+            background: var(--white);
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.02);
+            border: 1px solid #eaeded;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            color: #7f8c8d;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #d5dbdb;
+            border-radius: 4px;
+            background-color: var(--neutral-light);
+            font-size: 0.95rem;
+            transition: var(--transition-smooth);
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--secondary);
+            background-color: var(--white);
+            box-shadow: 0 0 0 3px rgba(41, 128, 185, 0.1);
+        }
+
+        .btn-submit {
+            background-color: var(--primary);
+            color: var(--white);
+            border: none;
+            width: 100%;
+            padding: 14px;
+            border-radius: 4px;
+            font-weight: 700;
+            text-transform: uppercase;
+            cursor: pointer;
+            letter-spacing: 0.5px;
+            transition: var(--transition-smooth);
+        }
+
+        .btn-submit:hover {
+            background-color: var(--primary-dark);
+        }
+
+        .map-placeholder {
+            background: #e5e8e8;
+            border-radius: 8px;
+            height: 100%;
+            min-height: 400px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 20px;
+            border: 1px dashed var(--primary);
+        }
+
+        /* --- PIED DE PAGE (FOOTER) --- */
+        .footer {
+            background: var(--primary-dark);
+            color: var(--white);
+            padding: 60px 0 30px 0;
+            font-size: 0.9rem;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 40px;
+            border-bottom: 1px solid rgba(255,255,255,0.08);
+            padding-bottom: 40px;
+            margin-bottom: 30px;
+        }
+
+        .footer-col h4 {
+            font-size: 1.1rem;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+            color: var(--secondary);
+            font-weight: 700;
+        }
+
+        .footer-col ul {
+            list-style: none;
+        }
+
+        .footer-col ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-col ul li a {
+            color: rgba(255,255,255,0.75);
+            text-decoration: none;
+            transition: var(--transition-smooth);
+        }
+
+        .footer-col ul li a:hover {
+            color: var(--white);
+            padding-left: 5px;
+        }
+
+        .footer-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            color: rgba(255,255,255,0.5);
+            font-size: 0.8rem;
+        }
+
+        /* --- RESPONSIVE WORK (MOBILE-FIRST UPGRADE) --- */
+        @media (max-width: 992px) {
+            .campus-grid, .contact-layout {
+                grid-template-columns: 1fr;
+            }
+            .certif-container {
+                flex-direction: column;
+                text-align: center;
+            }
+            .certif-graphics {
+                margin-top: 30px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+            .nav-menu {
+                position: fixed;
+                top: 80px;
+                left: -100%;
+                width: 100%;
+                height: calc(100vh - 80px);
+                background: var(--white);
+                flex-direction: column;
+                padding: 40px 20px;
+                gap: 25px;
+                transition: 0.4s ease;
+                box-shadow: 0 10px 15px rgba(0,0,0,0.05);
+            }
+            .nav-menu.mobile-active {
+                left: 0;
+            }
+            .menu-toggle {
+                display: block;
+            }
+            .section {
+                padding: 60px 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <div class="container nav-container">
+            <img src="Logo-mboa.png" id="img-logo" alt="">
+            <a href="#" class="logo-block" style="text-decoration: none;" aria-label="Accueil Mboa Excellence">
+               <span class="brand-name">  Mboa Excellence<span class="brand-sub">INTERNATIONAL</span></span>
+            </a>
+            
+            <nav role="navigation">
+                <ul class="nav-menu" id="navMenu">
+                    <li><a href="#" class="nav-link active-link">Accueil</a></li>
+                    <li><a href="#complexes" class="nav-link">Nos Complexes</a></li>
+                    <li><a href="#poles" class="nav-link">Pôles d'Excellence</a></li>
+                    <li><a href="#certifications" class="nav-link">Qualité &amp; Certifications</a></li>
+                    <li><a href="#contact" class="nav-link">Contact</a></li>
+                </ul>
+            </nav>
+
+            <div style="display: flex; align-items: center; gap: 15px;">
+                <a href="tel:+237222000000" class="btn-emergency">
+                    <svg style="width:16px; height:16px; fill:currentColor;" viewBox="0 0 24 24"><path d="M21 16.5c-1.25 0-2.45-.2-3.57-.57-.35-.11-.74-.03-1.02.24l-2.2 2.2c-2.83-1.44-5.15-3.75-6.59-6.58l2.2-2.21c.28-.26.36-.65.25-1.02C9.7 7.45 9.5 6.25 9.5 5c0-.55-.45-1-1-1H4c-.55 0-1 .45-1 1 0 9.39 7.61 17 17 17 .55 0 1-.45 1-1v-3.5c0-.55-.45-1-1-1z"/></svg>
+                    Urgences H24
+                </a>
+                <button class="menu-toggle" id="menuToggle" aria-label="Ouvrir le menu de navigation">
+                    <svg style="width:28px; height:28px; color:var(--primary);" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content reveal">
+                <span class="hero-badge">Standards JCI &amp; HAS Internationaux</span>
+                <h1>Des soins médicaux de classe mondiale au Cameroun</h1>
+                <p>L'Hôpital Privé International Mboa Excellence combine un plateau technique de pointe et les meilleurs spécialistes pour votre santé à Yaoundé et Douala.</p>
+                <div class="hero-actions">
+                    <a href="#contact" class="btn-secondary">Prendre Rendez-vous</a>
+                    <a href="#poles" class="btn-secondary" style="background: rgba(255,255,255,0.1);">Découvrir nos pôles</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="complexes" class="section section-light">
+        <div class="container">
+            <div class="section-header reveal">
+                <h2 class="section-title">Nos Complexes Hospitaliers</h2>
+                <p>Deux infrastructures modernes et interconnectées au cœur du Cameroun pour une prise en charge complète.</p>
+            </div>
+            
+            <div class="campus-grid">
+                <article class="campus-card reveal">
+                    <div class="campus-img-placeholder" style="background: linear-gradient(rgba(0,0,0,0.2), rgba(0,0,0,0.4)), url('https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?q=80&w=600') center/cover;">
+                        <span class="campus-badge">Siège</span>
+                    </div>
+                    <div class="campus-body">
+                        <h3>Campus Yaoundé - Golf</h3>
+                        <p>Complexe hospitalier majeur doté de blocs opératoires intelligents, d'un centre d'imagerie complet (IRM 3T, Scanner) et de suites d'hospitalisation VIP.</p>
+                        <ul class="campus-meta">
+                            <li>📍 Quartier Golf, BP 1425, Yaoundé</li>
+                            <li>📞 Tél : +237 690 12 34 56</li>
+                            <li>🔒 Urgences &amp; Réanimation : H24</li>
+                        </ul>
+                    </div>
+                </article>
+
+                <article class="campus-card reveal">
+                    <div class="campus-img-placeholder" style="background: linear-gradient(rgba(0,0,0,0.2), rgba(0,0,0,0.4)), url('https://images.unsplash.com/photo-1516549655169-df83a0774514?q=80&w=600') center/cover;">
+                        <span class="campus-badge">Extension</span>
+                    </div>
+                    <div class="campus-body">
+                        <h3>Campus Douala - Bonanjo</h3>
+                        <p>Structure axée sur la médecine ambulatoire de haute précision, la cardiologie interventionnelle avancée et un pôle mère-enfant d'excellence.</p>
+                        <ul class="campus-meta">
+                            <li>📍 Bonanjo, Rue des Banques, Douala</li>
+                            <li>📞 Tél : +237 653 02 68 26</li>
+                            <li>🔒 Accueil Ambulatoire : 7j/7</li>
+                        </ul>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <section id="poles" class="section">
+        <div class="container">
+            <div class="section-header reveal">
+                <h2 class="section-title">Pôles d'Excellence</h2>
+                <p>Nos départements spécialisés sont encadrés par des équipes multidisciplinaires de renommée internationale.</p>
+            </div>
+
+            <div class="poles-grid">
+                <div class="pole-card reveal">
+                    <div class="pole-icon">
+                        <svg style="width:32px; height:32px; fill:currentColor;" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.5 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+                    </div>
+                    <h3>Cardiologie</h3>
+                    <p>Unité d'angioplastie, rythmologie et traitement médico-chirurgical avancé des pathologies coronariennes.</p>
+                </div>
+
+                <div class="pole-card reveal">
+                    <div class="pole-icon">
+                        <svg style="width:32px; height:32px; fill:currentColor;" viewBox="0 0 24 24"><path d="M12 2c5.52 0 10 4.48 10 10s-4.48 10-10 10S2 17.5 2 12 6.48 2 12 2zm1 5.5h-2v3H8v2h3v3h2v-3h3v-2h-3v-3z"/></svg>
+                    </div>
+                    <h3>Neurologie</h3>
+                    <p>Prise en charge experte des AVC, suivi des affections de longue durée (ALD) et traitement chirurgical des tumeurs.</p>
+                </div>
+
+                <div class="pole-card reveal">
+                    <div class="pole-icon">
+                        <svg style="width:32px; height:32px; fill:currentColor;" viewBox="0 0 24 24"><path d="M12 3c-4.97 0-9 4.03-9 9 0 2.12.74 4.07 1.97 5.61L4.35 19.4c-.39.39-.39 1.02 0 1.41.39.39 1.02.39 1.41 0l1.9-1.9C9.22 19.58 10.57 20 12 20c4.97 0 9-4.03 9-9s-4.03-9-9-9zm0 15c-3.31 0-6-2.69-6-6s2.69-6 6-6 6 2.69 6 6-2.69 6-6 6zm-1-9h2v4h-2zm0-3h2v2h-2z"/></svg>
+                    </div>
+                    <h3>Oncologie</h3>
+                    <p>Chimiothérapie ciblée, radiothérapie de dernière génération et accompagnement personnalisé des patients.</p>
+                </div>
+
+                <div class="pole-card reveal">
+                    <div class="pole-icon">
+                        <svg style="width:32px; height:32px; fill:currentColor;" viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+                    </div>
+                    <h3>Pédiatrie</h3>
+                    <p>Urgences pédiatriques H24, suivi néonatal spécialisé et environnement hospitalier adapté aux enfants.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="certifications" class="section section-light">
+        <div class="container">
+            <div class="certif-container">
+                <div class="certif-text reveal">
+                    <h2 class="section-title" style="text-align: left; padding-bottom: 15px; margin-bottom: 20px;">Standards de Qualité Internationaux</h2>
+                    <p style="margin-bottom: 20px;">L'Hôpital Privé International Mboa Excellence s'engage de manière continue dans une démarche de management des risques et de qualité des soins.</p>
+                    <p>Notre établissement fait l'objet d'audits stricts pour maintenir une <strong>double accréditation internationale</strong>. Cette exigence garantit à nos patients un niveau de sécurité des soins équivalent aux plus grands centres hospitaliers européens et nord-américains.</p>
+                </div>
+                <div class="certif-graphics reveal">
+                    <div class="badge-ui badge-ui-gold">
+                        <span class="badge-ui-title">JCI</span>
+                        <span class="badge-ui-sub">Joint Commission International</span>
+                    </div>
+                    <div class="badge-ui" style="border-color: var(--secondary);">
+                        <span class="badge-ui-title">HAS</span>
+                        <span class="badge-ui-sub">Haute Autorité de Santé</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="section">
+        <div class="container">
+            <div class="section-header reveal">
+                <h2 class="section-title">Nous Contacter</h2>
+                <p>Planifiez une consultation ou contactez nos équipes administratives en toute sécurité.</p>
+            </div>
+
+            <div class="contact-layout">
+                <div class="contact-form-wrapper reveal">
+                    <form id="secureContactForm" action="#" method="POST" onsubmit="handleFormSubmit(event)">
+                        <div class="form-group">
+                            <label Kahn for="clientName">Nom complet</label>
+                            <input type="text" id="clientName" class="form-control" required placeholder="M. / Mme...">
+                        </div>
+                        <div class="form-group">
+                            <label for="clientEmail">Adresse Email</label>
+                            <input type="email" id="clientEmail" class="form-control" required placeholder="nom@exemple.com">
+                        </div>
+                        <div class="form-group">
+                            <label for="campusSelect">Campus concerné</label>
+                            <select id="campusSelect" class="form-control" required>
+                                <option value="yaounde">Yaoundé - Golf</option>
+                                <option value="douala">Douala - Bonanjo</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="clientMessage">Message / Demande d'information</label>
+                            <textarea id="clientMessage" class="form-control" rows="4" required placeholder="Décrivez votre besoin..."></textarea>
+                        </div>
+                        <button type="submit" class="btn-submit">Envoyer la demande sécurisée</button>
+                    </form>
+                </div>
+
+                <div class="reveal">
+                    <div class="map-placeholder">
+                        <svg style="width:48px; height:48px; color:var(--primary); margin-bottom:15px;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+                        <h4 style="color:var(--primary); margin-bottom:10px; text-transform:uppercase;">Géolocalisation des Campus</h4>
+                        <p style="font-size:0.9rem; max-width:340px; margin-bottom:20px; color:#7f8c8d;">Pour des raisons de performance et de respect de la vie privée (RGPD/ANTIC), les cartes interactives Google Maps se chargent à la demande de l'utilisateur.</p>
+                        <button class="btn-secondary" style="color:var(--primary); border-color:var(--primary);" onclick="alert('Chargement sécurisé de l API cartographique...')">Activer la carte en direct</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h4>Mboa Excellence</h4>
+                    <p style="opacity: 0.7; font-size: 0.85rem;">Plateau technique médical de référence en Afrique Centrale sous gouvernance de certifications internationales.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Accès Rapide</h4>
+                    <ul>
+                        <li><a href="#">Accueil</a></li>
+                        <li><a href="#complexes">Nos Complexes</a></li>
+                        <li><a href="#poles">Pôles d'Excellence</a></li>
+                        <li><a href="#contact">Prendre Rendez-vous</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Urgences Nationales</h4>
+                    <p style="font-weight:bold; color:var(--accent);">Yaoundé : +237 690 12 34 56</p>
+                    <p style="font-weight:bold; color:var(--accent);">Douala : +237 653 02 68 26</p>
+                    <p style="font-size:0.8rem; opacity:0.6; margin-top:10px;">Lignes raccordées directement au SAMU et à la régulation des soins critiques.</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Hôpital Privé International Mboa Excellence. Tous droits réservés.</p>
+                <p>🔒 Conformité Réglementaire ANTIC &amp; MINSANTE Cameroun</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        /* --- NAVIGATION MOBILE EFFICIENTE --- */
+        const menuToggle = document.getElementById('menuToggle');
+        const navMenu = document.getElementById('navMenu');
+
+        menuToggle.addEventListener('click', () => {
+            navMenu.classList.toggle('mobile-active');
+        });
+
+        // Fermeture automatique au clic sur un lien mobile
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', () => {
+                navMenu.classList.remove('mobile-active');
+            });
+        });
+
+        /* --- API INTERSECTION OBSERVER (SCROLL-TRIGGER ULTRA-LÉGER) --- */
+        const revealElements = document.querySelectorAll('.reveal');
+        
+        const revealObserver = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    observer.unobserve(entry.target); // Évite de recalculer l'animation
+                }
+            });
+        }, {
+            threshold: 0.15, // Déclenchement quand 15% de l'élément est visible
+            rootMargin: "0px 0px -40px 0px"
+        });
+
+        revealElements.forEach(element => {
+            revealObserver.observe(element);
+        });
+
+        /* --- GESTION DES FORMULAIRES (ANTI-XSS & SÉCURISÉ) --- */
+        function handleFormSubmit(event) {
+            event.preventDefault();
+            
+            const name = document.getElementById('clientName').value;
+            const email = document.getElementById('clientEmail').value;
+            
+            // Nettoyage basique (Sanitization anti-injection)
+            const cleanName = name.replace(/</g, "&lt;").replace(/>/g, "&gt;");
+            
+            alert(`Merci ${cleanName}, votre demande de contact sécurisée a bien été transmise au service des admissions de Mboa Excellence.`);
+            document.getElementById('secureContactForm').reset();
+        }
+    </script>
+</body>
+</html>
